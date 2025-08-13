@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmación de Pago</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Facturacion</h1>
+  </header>
+  <main>
+    <div class="confirmation-container">
+      <h2>Detalles de factura:</h2>
+      
+      <div class="transaction-details">
+        <h3>Detalles de la transacción:</h3>
+        <p><strong>Estado del Pago:</strong> <span id="payment-status" class="status-approved">Aprobado</span></p>
+        <p><strong>ID de Transacción Cliente:</strong> <span id="client-transaction-id">Cargando...</span></p>
+        <p><strong>ID de Transacción PayPhone:</strong> <span id="transaction-id">Cargando...</span></p>
+      </div>
+      
+      <a href="index.html" class="return-button">Volver a la tienda</a>
+    </div>
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+
+    document.getElementById('client-transaction-id').textContent =
+      urlParams.get('clientTransactionId') || 'No disponible';
+    
+    document.getElementById('transaction-id').textContent =
+      urlParams.get('transactionId') || urlParams.get('id') || 'No disponible';
+
+    const clientId = urlParams.get('clientTransactionId');
+    const savedId = localStorage.getItem('lastTransactionId');
+
+    if (clientId && savedId && clientId === savedId) {
+      console.log("Transacción verificada: IDs coinciden");
+    } else {
+      console.log("Advertencia: El ID de transacción no coincide con el guardado previamente");
+    }
+
+    const statusElement = document.getElementById('payment-status');
+    const status = urlParams.get('transactionStatus') || 'Approved';
+    statusElement.textContent = status;
+
+    if (status === 'Approved' || status === 'Completado' || status === 'Success') {
+      statusElement.className = 'status-approved';
+    } else {
+      statusElement.className = '';
+      statusElement.style.color = 'orange';
+    }
+  </script>
+</body>
+</html>
